@@ -4,9 +4,10 @@ import { messages, t, getLanguage, setLanguage, localizeDemo } from '../dist/i18
 import { demos } from '../dist/demos/registry.js';
 import { perpetualSquare } from '../dist/demos/perpetual-square.js';
 
-afterEach(() => setLanguage('ja'));
+afterEach(() => setLanguage('en'));
 
 test('日英の翻訳キーと差し込み値が揃い、全デモの説明と設定を翻訳できる', () => {
+  assert.equal(getLanguage(), 'en');
   const keys = Object.keys(messages.ja).sort();
   assert.deepEqual(Object.keys(messages.en).sort(), keys);
   for (const key of keys) {
@@ -34,7 +35,8 @@ test('日英の翻訳キーと差し込み値が揃い、全デモの説明と�
   }
   setLanguage('ja');
   for (const demo of demos) assert.equal(localizeDemo(demo), demo);
-  setLanguage('invalid'); assert.equal(getLanguage(), 'ja');
+  setLanguage(null); assert.equal(getLanguage(), 'en');
+  setLanguage('invalid'); assert.equal(getLanguage(), 'en');
 });
 
 test('RP矢印の翻訳でも選択方向・設定・描画位相を維持する', () => {
