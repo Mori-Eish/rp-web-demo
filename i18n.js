@@ -212,9 +212,9 @@ const englishDemos = {
   },
 };
 
-let language = 'ja';
+let language = 'en';
 export function getLanguage() { return language; }
-export function setLanguage(value) { language = value === 'en' ? 'en' : 'ja'; }
+export function setLanguage(value) { language = value === 'ja' ? 'ja' : 'en'; }
 export function t(key, values = {}) {
   const template = messages[language][key] ?? messages.ja[key] ?? key;
   return template.replace(/\{(\w+)\}/g, (match, name) => String(values[name] ?? match));

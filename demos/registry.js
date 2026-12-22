@@ -9,14 +9,16 @@ import { donutCompliance } from './donut-compliance.js';
 import { donutTiles } from './donut-tiles.js';
 import { pullingSquare } from './pulling-square.js';
 
-// 公開可能なデモだけをここに登録。並び順が一覧とデモ番号に反映される。
+const hostname = globalThis.location?.hostname;
+const localDemo = hostname === '127.0.0.1' || hostname === 'localhost';
+
+// RPタイルはローカル版のみ表示する。
 export const demos = [
   perpetualSquare, alternatingDirections, fanWind, bendingBar, liftingWeight,
-  pullingSquare, tileRipple, donutCompliance, donutTiles,
+  pullingSquare, ...(localDemo ? [tileRipple] : []), donutCompliance, donutTiles,
 ];
 
-const hostname = globalThis.location?.hostname;
-if (hostname === '127.0.0.1' || hostname === 'localhost') {
+if (localDemo) {
   demos.push(inputSandbox);
 }
 
