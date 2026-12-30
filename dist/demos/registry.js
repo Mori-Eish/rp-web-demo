@@ -12,14 +12,14 @@ import { pullingSquare } from './pulling-square.js';
 const hostname = globalThis.location?.hostname;
 const localDemo = hostname === '127.0.0.1' || hostname === 'localhost';
 
-// RPタイルはローカル版のみ表示する。
+// 基本デモ2件に続けて、論文の応用例を図のA〜F順に並べる。
 export const demos = [
-  perpetualSquare, alternatingDirections, fanWind, bendingBar, liftingWeight,
-  pullingSquare, ...(localDemo ? [tileRipple] : []), donutCompliance, donutTiles,
+  perpetualSquare, alternatingDirections,
+  fanWind, liftingWeight, pullingSquare, donutCompliance, bendingBar, donutTiles,
 ];
 
 if (localDemo) {
-  demos.push(inputSandbox);
+  demos.push(tileRipple, inputSandbox);
 }
 
 export const plannedSlots = 0;

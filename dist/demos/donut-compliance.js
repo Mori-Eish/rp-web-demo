@@ -53,18 +53,18 @@ function grayscale(value) {
 
 export const donutCompliance = {
   id: 'donut-compliance',
-  title: 'ドーナツの変形錯視',
-  description: '板を地面に置いたドーナツに押し当て、見かけの変形を観察してください。',
-  note: '板との間隔が50 pxを下回ると、ドーナツにRPが現れます。接触後は押し込むほどエッジが太くなります。棒のRPは接触前は全体が下向きで、接触すると中央付近が上向きに切り替わります。',
+  title: 'リングの柔らかさ',
+  description: 'リングに板を押し当て、板が止まった後も押し込むとリングがつぶれるように見えるか試してください。',
+  note: '板がリングまで50 px以内に近づくと4SAMが現れます。接触後はリングの形を保ったまま、押し込むほどエッジ幅が広がります。棒を使う場合は、接触すると中央付近の仮現運動の向きが上向きに切り替わります。',
   badge: '試作デモ',
   stageClass: 'bar-stage',
   stageLabel: '16 SECTORS',
   hint: 'マウスを上下に動かす / タッチで上下にドラッグ / ↑ ↓ キー',
-  canvasLabel: '地面に置かれたドーナツ状RP刺激と、その上にある板。マウス、タッチのドラッグ、上下の矢印キーで板を押し当ててください。',
+  canvasLabel: '地面に置かれたリングと、その上にある板。マウス、タッチ、上下の矢印キーで板を押し当てます。',
   thumbnail: 'donut',
   settings: [
     { key: 'bendingPlate', label: '板をしなって見える棒にする', type: 'checkbox', default: false },
-    { key: 'frequency', label: '周波数', type: 'range', min: .1, max: 4, step: .1, default: 2, unit: ' Hz' },
+    { key: 'frequency', label: '系列の繰り返し率', type: 'range', min: .1, max: 4, step: .1, default: 2, unit: ' Hz' },
     { key: 'maxEdgePercent', label: 'エッジ幅の上限', type: 'range', min: .5, max: 20, step: .5, default: 6, unit: ' %' },
   ],
   create({ canvas, setStageLabel }) {

@@ -30,18 +30,18 @@ export function blendBarEdges(first, second, invertAmount) {
 
 export const bendingBar = {
   id: 'bending-bar',
-  title: 'しなって見える棒',
-  description: '棒のそばでマウスを上下左右に動かし、見え方の変化を観察してください。',
-  note: '棒の位置と形は固定です。マウスとの距離に応じて輝度だけが変わります。タッチはドラッグ、矢印キーでも操作できます。',
+  title: '棒のしなり',
+  description: '棒に沿ってポインターを動かし、しなって見える位置が指先やマウスについてくるか観察してください。',
+  note: '初期設定では、ポインターに近い部分にはポインターから離れる向きの4SAMを、遠い部分には逆向きの4SAMを提示します。棒の輪郭はまっすぐなままです。',
   kind: 'BENDING EXPLORATION',
   badge: '体験デモ',
-  stageLabel: 'RP BAR',
+  stageLabel: '4SAM BAR',
   stageClass: 'bar-stage',
   hint: '棒のそばでマウスを動かす / タッチでドラッグ / 矢印キー',
-  canvasLabel: '縦に並んだ28個のRP刺激。マウス、タッチのドラッグ、矢印キーで近づく位置を変えてください。',
+  canvasLabel: '縦に並んだ28個の4SAM刺激。マウス、タッチ、矢印キーでポインターを動かします。',
   thumbnail: 'bar',
   settings: [
-    { key: 'frequency', label: '周波数', type: 'range', min: .1, max: 4, step: .1, default: barDefaults.frequency, unit: ' Hz' },
+    { key: 'frequency', label: '系列の繰り返し率', type: 'range', min: .1, max: 4, step: .1, default: barDefaults.frequency, unit: ' Hz' },
     { key: 'lengthPercent', label: '棒の長さ', type: 'range', min: 40, max: 100, step: 1, default: 90, unit: ' %' },
     { key: 'maxDistance', label: '反応する距離', type: 'range', min: 60, max: 500, step: 10, default: barDefaults.maxDistance, unit: ' px' },
     { key: 'edgePercent', label: 'エッジ幅', type: 'range', min: .5, max: 20, step: .5, default: barDefaults.maxBarHeight * 100, unit: ' %' },
@@ -62,7 +62,7 @@ export const bendingBar = {
           if (item.type === 'checkbox') { if (typeof values[item.key] === 'boolean') settings[item.key] = values[item.key]; }
           else { const value = Number(values[item.key]); if (Number.isFinite(value)) settings[item.key] = Math.max(item.min, Math.min(item.max, value)); }
         }
-        setStageLabel?.(`RP BAR / ${settings.frequency.toFixed(1)} Hz`);
+        setStageLabel?.(`4SAM BAR / ${settings.frequency.toFixed(1)} Hz`);
       },
       pointer(event) {
         if (event.pointerType === 'mouse') {

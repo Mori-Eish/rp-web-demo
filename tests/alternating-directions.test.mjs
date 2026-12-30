@@ -193,10 +193,10 @@ test('片方向モードは対応する区間だけRPを提示し、残りは位
   assert.notEqual(render(.15625).rects[1].color, uniform.rects[1].color, 'RPのない区間でも点滅する');
 
   for (const [mode, labels, rightward, leftward] of [
-    ['same', ['1 · 同方向', '2 · なし', '3 · 同方向', '4 · なし'],
+    ['same', ['1 · 同方向', '2 · 一様点滅', '3 · 同方向', '4 · 一様点滅'],
       [[white, white, black], [white], [white, white, black], [white]],
       [[white, black, white], [white], [white, black, white], [white]]],
-    ['opposite', ['1 · なし', '2 · 逆方向', '3 · なし', '4 · 逆方向'],
+    ['opposite', ['1 · 一様点滅', '2 · 逆方向', '3 · 一様点滅', '4 · 逆方向'],
       [[white], [white, black, white], [white], [white, black, white]],
       [[white], [white, white, black], [white], [white, white, black]]],
   ]) {

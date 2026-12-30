@@ -2,7 +2,7 @@ import { squareLuminances } from './perpetual-square.js';
 import { advanceAutomatic } from './automatic-motion.js';
 import { t } from '../i18n.js';
 
-// 判定は四角形の中心。風の方向はユーザー確認済みのRP方向に対応させる。
+// 判定は四角形の中心。風の方向はユーザー確認済みの4SAMの方向に対応させる。
 export const windZones = Object.freeze([
   Object.freeze({ id: 'down', direction: 'down', left: .28, right: .46, top: .25, bottom: .76 }),
   Object.freeze({ id: 'up', direction: 'up', left: .59, right: .77, top: .25, bottom: .76 }),
@@ -15,20 +15,20 @@ export function windZoneAt(x, y, width, height) {
 
 export const fanWind = {
   id: 'fan-wind',
-  title: 'ファンの風を受ける',
-  description: 'ファンの間を、四角いカーソルが一定速度で左右に往復します。',
-  note: '再生すると中央を左右に自動往復します。「自動で往復する」をOFFにすると、マウス、タッチのドラッグ、矢印キーで操作できます。',
+  title: '風圧',
+  description: 'ファンの前を横切るカーソルが、風に押されるように見えるか観察してください。',
+  note: 'ファンの前では風に沿う向きに4SAMを提示し、それ以外ではカーソル全体が一様に点滅します（Flicker）。自動モードではカーソルは水平に進みます。手動モードではマウス、タッチ、矢印キーで操作できます。',
   kind: 'WIND EXPLORATION',
   badge: '体験デモ',
   stageLabel: 'WIND FIELD',
   stageClass: 'wind-stage',
   hint: '自動往復、またはマウス・タッチ・矢印キーで操作',
-  canvasLabel: 'ファンの風デモの操作領域。自動往復、またはマウス・タッチ・矢印キーで四角形を操作します。',
+  canvasLabel: '風圧のデモ。四角いカーソルを自動で往復させるか、マウス、タッチ、矢印キーで操作します。',
   thumbnail: 'wind',
   settings: [
     { key: 'autoMove', label: '自動で往復する', type: 'checkbox', default: true },
     { key: 'autoSpeed', label: '自動移動の速度', type: 'range', min: 20, max: 300, step: 10, default: 50, unit: ' px/s' },
-    { key: 'frequency', label: '周波数', type: 'range', min: .1, max: 4, step: .1, default: 2, unit: ' Hz' },
+    { key: 'frequency', label: '系列の繰り返し率', type: 'range', min: .1, max: 4, step: .1, default: 2, unit: ' Hz' },
     { key: 'cursorSize', label: 'カーソルサイズ', type: 'range', min: 24, max: 80, step: 2, default: 60, unit: ' px' },
     { key: 'edgePercent', label: 'エッジ幅', type: 'range', min: .5, max: 20, step: .5, default: 2.5, unit: ' %' },
   ],

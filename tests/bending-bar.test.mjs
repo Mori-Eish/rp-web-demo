@@ -99,6 +99,6 @@ test('位相連続・サイズ変更・タッチ解除・キーボード・リ�
   instance.resize({ width: 320, height: 440 });
   const mobile = render(0), [x, y, w, h] = mobile.rects[1].coords;
   assert.ok(x >= 0 && y >= 0 && x + w <= 320 && y + h <= 440);
-  assert.equal(labels.at(-1), 'RP BAR / 4.0 Hz');
+  assert.equal(labels.at(-1), '4SAM BAR / 4.0 Hz');
   instance.dispose();
 });

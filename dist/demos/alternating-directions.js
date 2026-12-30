@@ -20,19 +20,19 @@ export function relativeRPDirection(position, movement, mode = 'alternating') {
 
 export const alternatingDirections = {
   id: 'alternating-directions',
-  title: '同方向・逆方向のRP',
-  description: '左右に動くカーソルに、移動方向と同じ向き、または逆向きのRPを提示します。',
-  note: '「RPの提示方向」で切り替えます。「交互」は左から同・逆・同・逆です。「同方向のみ」は第1・第3エリア、「逆方向のみ」は第2・第4エリアでRPを提示します。残りのエリアではカーソル全体が一様に点滅します。手動ではマウス、タッチのドラッグ、左右の矢印キーで操作できます。',
+  title: '同方向・逆方向の4SAM',
+  description: 'カーソルの移動に対して、仮現運動の向きを同方向または逆方向に設定し、動かしたときの抵抗感を比べます。',
+  note: '「交互」では左から同方向、逆方向、同方向、逆方向の順です。「同方向のみ」では第1・第3区間、「逆方向のみ」では第2・第4区間に4SAMを提示します。残りの区間ではカーソル全体が一様に点滅します（Flicker）。',
   kind: 'DIRECTION COMPARISON',
   badge: '体験デモ',
   stageLabel: '4 AREAS',
   stageClass: 'wind-stage',
-  hint: '手動で操作するか、「自動で往復する」をONにします。',
-  canvasLabel: '左右に動くカーソルに、4エリアで同方向のRP、逆方向のRP、または一様な点滅を提示する操作領域。',
+  hint: '操作モードで自動と手動を切り替えます。',
+  canvasLabel: '左右に動くカーソルに、区間ごとに同方向の4SAM、逆方向の4SAM、または一様な点滅を提示します。',
   thumbnail: 'directions',
   settings: [
     {
-      key: 'rpMode', label: 'RPの提示方向', type: 'select', default: 'alternating',
+      key: 'rpMode', label: '4SAMの提示方向', type: 'select', default: 'alternating',
       options: [
         { value: 'alternating', labelKey: 'alternating.mode.alternating' },
         { value: 'same', labelKey: 'alternating.mode.same' },
@@ -41,7 +41,7 @@ export const alternatingDirections = {
     },
     { key: 'autoMove', label: '自動で往復する', type: 'checkbox', default: true },
     { key: 'autoSpeed', label: '自動移動の速度', type: 'range', min: 20, max: 300, step: 10, default: 50, unit: ' px/s' },
-    { key: 'frequency', label: '周波数', type: 'range', min: .1, max: 4, step: .1, default: 2, unit: ' Hz' },
+    { key: 'frequency', label: '系列の繰り返し率', type: 'range', min: .1, max: 4, step: .1, default: 2, unit: ' Hz' },
     { key: 'cursorSize', label: 'カーソルサイズ', type: 'range', min: 24, max: 80, step: 2, default: 60, unit: ' px' },
     { key: 'edgePercent', label: 'エッジ幅', type: 'range', min: .5, max: 20, step: .5, default: 2.5, unit: ' %' },
     { key: 'guides', label: 'ガイドを表示', type: 'checkbox', default: false },

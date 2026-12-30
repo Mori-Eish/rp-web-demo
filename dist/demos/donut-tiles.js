@@ -67,18 +67,18 @@ function drawRP(ctx, x, y, cell, gain, phase, reverseAngle, showEdges) {
 
 export const donutTiles = {
   id: 'donut-tiles',
-  title: 'ドーナツRPタイル',
-  description: '20×20のドーナツを押したままなぞり、見かけの動きを切り替えます。',
-  note: '「半円反転」では、カーソルが輪の外にあると近い側の半円だけエッジの明暗を入れ替えます。輪の内側では全周が通常のRPになります。RPのエッジをオフにすると、反応した輪は全周が一様に明滅します。',
+  title: '表面の質感',
+  description: '20×20個のリングを指やマウスでなぞり、触れた部分の見え方や手触りを比べてください。',
+  note: '「半円反転」では、ポインターがリングの外にあると、近い側の半円だけ仮現運動の向きが反転します。リングの形と間隔は一定です。「4SAMのエッジを表示」をオフにすると、反応したリングは一様に点滅します。',
   badge: '試作',
   stageClass: 'bar-stage',
   stageLabel: `${columns} × ${columns}`,
   hint: 'クリック・タップ / 押したままなぞる / 矢印キー',
-  canvasLabel: '20×20のドーナツ状RPタイル。クリック、タップ、ドラッグ、または矢印キーで反応する位置を選びます。',
+  canvasLabel: '20×20個のリングが並ぶ面。クリック、タップ、ドラッグ、または矢印キーで反応する位置を選びます。',
   thumbnail: 'donut-tiles',
   settings: [
     { key: 'tilePattern', label: '動きのパターン', type: 'select', default: 'split', options: patterns },
-    { key: 'donutTileEdges', label: 'RPのエッジを表示', type: 'checkbox', default: true },
+    { key: 'donutTileEdges', label: '4SAMのエッジを表示', type: 'checkbox', default: true },
   ],
   create({ canvas, overlay, invalidate, setHint, setNote }) {
     const ctx = canvas.getContext('2d');
