@@ -75,13 +75,13 @@ const grayscale = (value) => {
 
 export const liftingWeight = {
   id: 'lifting-weight',
-  title: '四角を持ち上げる',
-  description: '3つの四角をドラッグで持ち上げるか、自動モードで動きを比べます。',
-  note: 'Aは上向きRP、Bは一様な点滅、Cは下向きRPです。自動モードでは、クレーンが同じ高さまで持ち上げてから放します。どの四角も同じ重力で落ちます。',
+  title: '物体の重さ',
+  description: 'クレーンで持ち上げる3つの四角のうち、どれが重そうに見えるか比べてください。手動でも持ち上げられます。',
+  note: 'Aは上向きの4SAM、Bは一様な点滅（Flicker）、Cは下向きの4SAMです。自動モードでは同じ速さで同じ高さまで持ち上げます。AとCの4SAMをオフにすると、3つとも一様に点滅します。',
   kind: 'LIFT AND RELEASE',
   badge: '試作',
   hint: 'A・B・Cを同時に持ち上げて放します',
-  canvasLabel: '地面に四角A・B・Cが左から並んでいます。手動では上にドラッグするか、左右の矢印キーで選んで上矢印で持ち上げます。設定で自動モードに切り替えられます。',
+  canvasLabel: '左から四角A、B、Cが並びます。手動では上にドラッグするか、左右の矢印キーで選び、上矢印で持ち上げます。',
   stageClass: 'lift-stage',
   thumbnail: 'lifting',
   settings: [
@@ -90,7 +90,7 @@ export const liftingWeight = {
       options: liftModes.map((value) => ({ value, labelKey: `lifting.mode.${value}` })),
     },
     { key: 'liftSpeed', label: '自動の持ち上げ速度', type: 'range', ...liftSpeed, unit: ' px/s' },
-    { key: 'liftingRP', label: 'AとCのRPを表示する', type: 'checkbox', default: true },
+    { key: 'liftingRP', label: 'AとCに4SAMを提示', type: 'checkbox', default: true },
   ],
   create({ canvas, setHint }) {
     const ctx = canvas.getContext('2d');
